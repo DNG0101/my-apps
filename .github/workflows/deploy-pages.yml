@@ -23,7 +23,7 @@ jobs:
         run: npm test
       - name: Configure Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Build applications and registry
         env:
           SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
