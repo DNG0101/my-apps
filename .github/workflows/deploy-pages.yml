@@ -40,7 +40,7 @@ jobs:
           path: build-report.*
           if-no-files-found: ignore
       - name: Upload validated site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
   deploy:
