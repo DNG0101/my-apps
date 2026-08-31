@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My apps — a personal collection of independent web applications.">
+  <title>My apps</title>
+  <link rel="icon" href="application-icons/default.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to apps</a>
+  <header><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M</span> My apps</a><span class="eyebrow">YOUR PERSONAL APP LIBRARY</span></header>
+  <main id="main">
+    <section class="intro"><p class="eyebrow">ONE HOME. ALL YOUR TOOLS.</p><h1>Good things,<br>in one place<span>.</span></h1><p class="subtitle">Your collection of independent apps. Find a tool and make it yours.</p></section>
+    <section aria-labelledby="library-title"><div class="toolbar"><div><h2 id="library-title">Your applications</h2><p id="count">Checking your library…</p></div><label class="search"><span class="sr-only">Search applications</span><input id="search" type="search" placeholder="Search your apps" disabled></label></div>
+      <p id="status" role="status" aria-live="polite">Loading applications…</p><button id="retry" hidden>Try again</button>
+      <div id="apps" class="grid"></div>
+    </section>
+    <noscript><p>Enable JavaScript to load the application library.</p></noscript>
+  </main>
+  <footer><span>My apps</span><span>A little less searching. A little more doing.</span></footer>
+</body>
+</html>

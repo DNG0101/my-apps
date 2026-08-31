@@ -1,0 +1,7 @@
+{
+  "mode": "strict",
+  "missingIcon": "fallback",
+  "allowUnlockedInstall": false,
+  "allowEmptyOnFailure": false,
+  "commandTimeoutMs": 300000
+}

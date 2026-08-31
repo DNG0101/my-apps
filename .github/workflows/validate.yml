@@ -1,0 +1,38 @@
+name: Validate applications
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - name: Build real static and Vite TypeScript fixtures
+        run: npm run test:integration
+      - name: Strict validation at a nested Pages path
+        env:
+          SITE_BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run validate
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f build-report.md ]; then cat build-report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-diagnostics
+          path: build-report.*
+          if-no-files-found: ignore

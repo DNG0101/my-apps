@@ -1,0 +1,16 @@
+node_modules/
+_site/
+_site-staging/
+.build-work/
+build-report.json
+build-report.md
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+applications/**/dist/
+applications/**/build/
+applications/**/out/
